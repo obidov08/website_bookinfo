@@ -1,0 +1,53 @@
+<!-- bookinfo/templates/bookinfo/book_detail.html -->
+<div class="comment-form-section">
+    <h3>Izoh qoldirish</h3>
+    <form method="post" class="comment-form">
+        {% csrf_token %}
+
+        <!-- Name (faqat anonim uchun) -->
+        {% if not user.is_authenticated %}
+            <div class="form-group">
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <small class="text-danger">{{ form.name.errors.0 }}</small>
+                {% endif %}
+            </div>
+        {% else %}
+            {{ form.name }} {# Hidden #}
+        {% endif %}
+
+        <!-- Text -->
+        <div class="form-group">
+            {{ form.text }}
+            {% if form.text.errors %}
+                <small class="text-danger">{{ form.text.errors.0 }}</small>
+            {% endif %}
+        </div>
+
+        <button type="submit">
+            <i class="fas fa-paper-plane"></i> Izoh yuborish
+        </button>
+
+        <!-- IZOHLAR RO‘YXATI -->
+    <div class="mt-5">
+        <h4>Izohlar ({{ comments.count }})</h4>
+        {% if comments %}
+            {% for comment in comments %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="card-title fw-bold text-primary">
+                            {{ comment.name|default:"Anonim" }}
+                        </h6>
+                        <small class="text-muted">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+                    <p class="card-text">{{ comment.text|linebreaks }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">Hozircha izoh yo‘q. Birinchi bo‘lib izoh qoldiring!</p>
+        {% endif %}
+    </div>
+    </form>
+</div>

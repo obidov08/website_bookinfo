@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h2>"{{ query }}" bo‘yicha natijalar</h2>
+  {% if results %}
+    <div class="book-grid">
+      {% for book in results %}
+        <div class="book-card">
+          <h3>{{ book.title }}</h3>
+          <p>Muallif: {{ book.author }}</p>
+          <p>Tili: {{ book.language }}</p>
+          <a href="{% url 'book_detail' book.id %}">Batafsil</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Natijalar topilmadi 😕</p>
+  {% endif %}
+</div>
+{% endblock %}

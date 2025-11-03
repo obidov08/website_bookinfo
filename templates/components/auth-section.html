@@ -1,0 +1,105 @@
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    {% if is_register %}
+                        <h2 class="auth-title">Akkaunt yarating</h2>
+                        <p class="auth-subtitle">Ro'yxatdan o'tish uchun ma'lumotlarni kiriting</p>
+                    {% else %}
+                        <h2 class="auth-title">Xush kelibsiz!</h2>
+                        <p class="auth-subtitle">Hisobingizga kirish</p>
+                    {% endif %}
+                </div>
+
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+
+                    <!-- Register uchun qo‘shimcha maydonlar -->
+                    {% if is_register %}
+                        <div class="form-group">
+                            <label class="form-label">{{ form.first_name.label }}</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <small class="text-danger">{{ form.first_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">{{ form.last_name.label }}</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <small class="text-danger">{{ form.last_name.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <!-- Umumiy maydonlar -->
+                    <!-- bookinfo/templates/bookinfo/register.html -->
+                    <div class="form-group">
+                        <label class="form-label">{{ form.username.label }}</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <small class="text-danger">{{ form.username.errors.0 }}</small>
+                        {% endif %}
+                    </div>
+
+                    {% if is_register %}
+                        <div class="form-group">
+                            <label class="form-label">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <small class="text-danger">{{ form.email.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label class="form-label">{{ form.password.label }}</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <small class="text-danger">{{ form.password.errors.0 }}</small>
+                        {% endif %}
+                    </div>
+
+                    {% if is_register %}
+                        <div class="form-group">
+                            <label class="form-label">{{ form.reset_password.label }}</label>
+                            {{ form.reset_password }}
+                            {% if form.reset_password.errors %}
+                                <small class="text-danger">{{ form.reset_password.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <!-- Umumiy xatolar -->
+                    {% if form.non_field_errors %}
+                        <div class="text-danger mb-3">
+                            {{ form.non_field_errors.0 }}
+                        </div>
+                    {% endif %}
+
+                    <div class="auth-button-wrapper">
+                        <a href="{% url 'login_user' %}" class="btn-auth btn-full">
+                            {% if is_register %}Ro'yxatdan o'tish{% else %}Kirish{% endif %}
+                        </a>
+                    </div>
+
+                    <div class="auth-divider">
+                        <span>yoki</span>
+                    </div>
+
+                    <p class="auth-footer">
+                        {% if is_register %}
+                            Akkauntingiz bormi? 
+                            <a href="{% url 'home' %}" class="auth-link">Kirish</a>
+                        {% else %}
+                            Akkaunt yo'qmi? 
+                            <a href="{% url 'register' %}" class="auth-link">Ro'yxatdan o'tish</a>
+                        {% endif %}
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

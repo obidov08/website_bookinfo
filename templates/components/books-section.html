@@ -1,0 +1,52 @@
+<section class="books-section">
+    <div class="container">
+        <div class="books-grid" id="booksGrid">
+            {% for book in books %}
+                <div class="book-card" data-category="{{ book.language }}">
+                    <div class="book-image">
+                        {% if book.image %}
+                            <img src="{{ book.image.url }}" alt="{{ book.title }}" loading="lazy">
+                        {% else %}
+                            <img src="https://images.pexels.com/photos/1029141/pexels-photo-1029141.jpeg?auto=compress&cs=tinysrgb&w=400" alt="{{ book.title }}">
+                        {% endif %}
+                        <div class="book-badge">{{ book.category }}</div>                        
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}</p>
+                        <div class="book-rating">
+                            <span class="stars">
+                                {% with ''|center:book.rating|default:5 as range %}
+                                    {% for i in range %}
+                                        {% if forloop.counter <= book.rating|default:5 %}
+                                            <span class="filled">★</span>
+                                        {% else %}
+                                            <span class="empty">☆</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endwith %} 
+                            </span>
+                            <span class="rating-text">
+                                {% if book.rating %}
+                                    {{ book.rating}}
+                                {% else %}
+                                    4.8
+                                {% endif %}
+                            </span>
+                        </div>
+                        <p class="book-description">
+                            {% if book.description %}
+                                {{ book.description|truncatewords:15 }}
+                            {% else %}
+                                O'zbek adabiyotining eng yirik asarlaridan biri...
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'book_detail' book.pk %}"class="btn-detail">Batafsil</a>
+                    </div>
+                </div>
+                {% empty %}
+                    <p class="text-center text-muted col-12">Hozircha kitoblar yo'q</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
